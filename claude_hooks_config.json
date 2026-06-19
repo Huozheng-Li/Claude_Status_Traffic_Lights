@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status busy\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status success\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status thinking\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status idle\""
+          }
+        ]
+      }
+    ]
+  }
+}

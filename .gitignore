@@ -1,0 +1,21 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.nupkg
+*.snupkg
+
+## Publish output
+publish/
+publish2/
+
+## IDE
+.idea/
+*.sln.iml
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store

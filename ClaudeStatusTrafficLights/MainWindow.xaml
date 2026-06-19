@@ -1,0 +1,19 @@
+<Window x:Class="ClaudeStatusTrafficLights.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Claude Status" Height="100" Width="200"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False"
+        Left="100" Top="100">
+    <Border CornerRadius="16" Padding="2">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" ShadowDepth="4" BlurRadius="16" Opacity="0.6" />
+        </Border.Effect>
+        <Border CornerRadius="14" Padding="10,12">
+            <Border.Background>
+                <SolidColorBrush Color="#CC111118" />
+            </Border.Background>
+            <StackPanel x:Name="SessionsPanel" Orientation="Vertical" />
+        </Border>
+    </Border>
+</Window>
