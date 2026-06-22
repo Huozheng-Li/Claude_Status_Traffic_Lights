@@ -38,6 +38,7 @@ public partial class MainWindow : System.Windows.Window
         var contextMenu = new System.Windows.Forms.ContextMenuStrip();
         contextMenu.Items.Add("Show", null, (s, e) => ShowWindow());
         contextMenu.Items.Add("Hide", null, (s, e) => HideWindow());
+        contextMenu.Items.Add("Refresh", null, (s, e) => _viewModel.RefreshSessions());
         contextMenu.Items.Add("Exit", null, (s, e) => ExitApplication());
         _trayIcon.ContextMenuStrip = contextMenu;
 

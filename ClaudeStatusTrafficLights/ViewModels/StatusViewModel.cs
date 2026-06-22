@@ -29,6 +29,11 @@ public class StatusViewModel : INotifyPropertyChanged
             ActiveSessions.Remove(session);
     }
 
+    public void RefreshSessions()
+    {
+        ActiveSessions.Clear();
+    }
+
     private SessionInfo FindOrCreateSession(string sessionId)
     {
         var session = ActiveSessions.FirstOrDefault(s => s.SessionId == sessionId);

@@ -98,7 +98,8 @@ dotnet run --project ClaudeStatusTrafficLights
 2. 可以拖拽移动窗口位置
 3. 最小化时会隐藏到系统托盘
 4. 双击托盘图标可以重新显示窗口
-5. 右键托盘图标可以退出应用
+5. 右键托盘图标可以 Show / Hide / Refresh / Exit
+6. 点击 **Refresh** 可清空所有会话灯，活跃会话会在下一次 hook 事件时自动重新注册
 
 ## 状态映射
 
@@ -114,6 +115,7 @@ dotnet run --project ClaudeStatusTrafficLights
 - **启动即有灯**：应用启动时显示一个 "default" 绿灯
 - **会话持久**：任务完成后灯保持绿灯，不会消失
 - **多会话**：每个 Claude Code 会话独立显示一个灯，用项目名作为标签
+- **刷新**：右键托盘 → Refresh，清空所有灯，活跃会话自动重新注册
 
 ## 测试
 
