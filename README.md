@@ -13,27 +13,25 @@
 ## 系统要求
 
 - Windows 10/11
-- .NET 8.0 SDK
 - Claude Code CLI
 
 ## 安装步骤
 
-### 1. 编译项目
+### 1. 下载发布版本
 
-```bash
-cd F:\csharp_projects\ClaudeStatusTrafficLights
-dotnet build
-```
+从 [Releases](https://github.com/Huozheng-Li/Claude_Status_Traffic_Lights/releases) 下载最新版本，解压到任意目录。
 
 ### 2. 配置 Claude Code Hooks
 
-将 `claude_hooks_config.json` 的内容合并到你的 Claude Code settings 文件中：
+编辑 Claude Code settings 文件：
 
 **Windows 路径**: `%APPDATA%\Claude\settings.json`
 
 **macOS/Linux 路径**: `~/.claude/settings.json`
 
-添加以下 hooks 配置（使用 PowerShell 脚本，支持 session_id 识别）：
+添加以下 hooks 配置（使用 HookSender.exe，比 PowerShell 脚本快 10 倍以上）：
+
+> 将 `PATH_TO` 替换为 HookSender.exe 的实际路径
 
 ```json
 {
@@ -44,7 +42,7 @@ dotnet build
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status busy\""
+            "command": "PATH_TO/HookSender.exe -Status busy"
           }
         ]
       }
@@ -55,18 +53,29 @@ dotnet build
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status success\""
+            "command": "PATH_TO/HookSender.exe -Status busy"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH_TO/HookSender.exe -Status failed"
           }
         ]
       }
     ],
     "Notification": [
       {
-        "matcher": "",
+        "matcher": "permission_prompt",
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status thinking\""
+            "command": "PATH_TO/HookSender.exe -Notification"
           }
         ]
       }
@@ -77,7 +86,18 @@ dotnet build
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \"& 'F:\\csharp_projects\\ClaudeStatusTrafficLights\\scripts\\hook.ps1' -Status idle\""
+            "command": "PATH_TO/HookSender.exe -Status idle"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH_TO/HookSender.exe -Remove"
           }
         ]
       }
@@ -88,9 +108,7 @@ dotnet build
 
 ### 3. 启动应用
 
-```bash
-dotnet run --project ClaudeStatusTrafficLights
-```
+直接运行 `ClaudeStatusTrafficLights.exe`，无需安装 .NET SDK。
 
 ## 使用方法
 
@@ -103,12 +121,14 @@ dotnet run --project ClaudeStatusTrafficLights
 
 ## 状态映射
 
-| Claude Code 事件 | 灯效 |
-|-----------------|------|
-| PreToolUse | 黄灯慢闪 (Busy) |
-| PostToolUse | 绿灯常亮 (Success) |
-| Notification | 跑马灯 (Thinking) |
-| Stop | 绿灯常亮 (Idle) |
+| Claude Code 事件 | HookSender 参数 | 灯效 |
+|-----------------|----------------|------|
+| PreToolUse | `-Status busy` | 黄灯闪烁 (Executing) |
+| PostToolUse | `-Status busy` | 黄灯闪烁 (保持工作状态) |
+| PostToolUseFailure | `-Status failed` | 红灯常亮 (Failed) |
+| Notification (permission_prompt) | `-Notification` | 红灯闪烁 (Waiting) |
+| Stop | `-Status idle` | 绿灯常亮 (Idle) |
+| SessionEnd | `-Remove` | 移除会话灯 |
 
 ## 行为说明
 
@@ -119,23 +139,19 @@ dotnet run --project ClaudeStatusTrafficLights
 
 ## 测试
 
-可以使用 curl 测试状态切换（注意：curl 不带 session_id，会使用 "default"）：
+可以使用 HookSender 或 curl 测试状态切换：
 
 ```bash
-# 测试思考状态
-curl -X POST http://localhost:18080/status -d "{\"status\": \"thinking\"}"
+# 使用 HookSender（推荐，自动读取 session_id）
+HookSender.exe -Status busy
+HookSender.exe -Status idle
+HookSender.exe -Status failed
+HookSender.exe -Notification
+HookSender.exe -Remove
 
-# 测试执行状态
+# 使用 curl（不带 session_id，会使用 "default"）
 curl -X POST http://localhost:18080/status -d "{\"status\": \"busy\"}"
-
-# 测试成功状态
-curl -X POST http://localhost:18080/status -d "{\"status\": \"success\"}"
-
-# 测试错误状态
-curl -X POST http://localhost:18080/status -d "{\"status\": \"error\"}"
-
-# 测试警告状态
-curl -X POST http://localhost:18080/status -d "{\"status\": \"critical\"}"
+curl -X POST http://localhost:18080/status -d "{\"status\": \"idle\"}"
 ```
 
 ## 故障排除
