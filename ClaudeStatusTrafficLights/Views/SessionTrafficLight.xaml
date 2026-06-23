@@ -14,15 +14,30 @@
         <Border.Effect>
             <DropShadowEffect Color="Black" ShadowDepth="0" BlurRadius="8" Opacity="0.4" />
         </Border.Effect>
-        <StackPanel HorizontalAlignment="Center">
-            <TextBlock x:Name="SessionLabel"
-                       HorizontalAlignment="Center"
-                       Foreground="#80FFFFFF"
-                       FontSize="9"
-                       FontFamily="Consolas"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,6" />
-            <views:TrafficLight x:Name="TrafficLightControl" />
-        </StackPanel>
+        <Grid>
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock x:Name="SessionLabel"
+                           HorizontalAlignment="Center"
+                           Foreground="#80FFFFFF"
+                           FontSize="9"
+                           FontFamily="Consolas"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,6" />
+                <views:TrafficLight x:Name="TrafficLightControl" />
+            </StackPanel>
+            <Button x:Name="CloseButton"
+                    Content="x"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,-4,-6,0"
+                    Width="16" Height="16"
+                    FontSize="8"
+                    Foreground="#60FFFFFF"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="CloseButton_Click"
+                    ToolTip="Remove" />
+        </Grid>
     </Border>
 </UserControl>

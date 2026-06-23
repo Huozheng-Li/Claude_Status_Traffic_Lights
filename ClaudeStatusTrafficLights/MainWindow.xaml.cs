@@ -60,6 +60,7 @@ public partial class MainWindow : System.Windows.Window
                     session.PropertyChanged -= Session_PropertyChanged;
                     if (_sessionLights.TryGetValue(session.SessionId, out var light))
                     {
+                        light.CloseRequested -= SessionLight_CloseRequested;
                         SessionsPanel.Children.Remove(light);
                         _sessionLights.Remove(session.SessionId);
                     }
@@ -72,8 +73,10 @@ public partial class MainWindow : System.Windows.Window
                 {
                     session.PropertyChanged += Session_PropertyChanged;
                     var light = new Views.SessionTrafficLight();
+                    light.SessionId = session.SessionId;
                     light.SetLabel(session.Label);
                     light.SetStatus(session.Status);
+                    light.CloseRequested += SessionLight_CloseRequested;
                     _sessionLights[session.SessionId] = light;
                     SessionsPanel.Children.Add(light);
                 }
@@ -100,6 +103,12 @@ public partial class MainWindow : System.Windows.Window
                 light.SetLabel(session.Label);
             }
         });
+    }
+
+    private void SessionLight_CloseRequested(object? sender, EventArgs e)
+    {
+        if (sender is not Views.SessionTrafficLight light) return;
+        _viewModel.RemoveSession(light.SessionId);
     }
 
     private void SizeWindow()
